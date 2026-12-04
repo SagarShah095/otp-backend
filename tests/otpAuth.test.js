@@ -461,7 +461,7 @@ test("Staff Customer creation: supports both Without OTP and With OTP modes", as
   const empToken = jwt.sign(
     { id: empId, role: "employee" },
     process.env.JWT_SECRET,
-    { expiresIn: "1h" }
+    { expiresIn: "1h" },
   );
 
   // 1. Without OTP mode saves directly with otpVerified: false
@@ -533,8 +533,5 @@ test("Staff Customer creation: supports both Without OTP and With OTP modes", as
   });
   assert.equal(withOtpRes.status, 201);
   assert.equal(withOtpRes.data.data.otpVerified, true);
-  assert.match(
-    withOtpRes.data.data.registrationId,
-    /^REG-\d{8}-[A-F0-9]{6}$/
-  );
+  assert.match(withOtpRes.data.data.registrationId, /^REG-\d{8}-[A-F0-9]{6}$/);
 });
